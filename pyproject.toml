@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["sim"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"desafios/incidentes/**" = ["E741", "E731", "E501"]
+"desafios/grafos/**" = ["E501"]  # dados didáticos: nomes curtos e linhas longas de propósito
+
+[tool.pytest.ini_options]
+pythonpath = ["agent", "."]
+testpaths = ["tests"]

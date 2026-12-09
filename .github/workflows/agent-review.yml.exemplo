@@ -1,0 +1,42 @@
+# EXEMPLO para a Aula 3. Para ativar, renomeie para agent-review.yml.
+#
+# O agente PROPÕE (comentário no PR). Quem VALIDA é o pipeline (ci.yml) e a revisão humana.
+# O agente nunca faz merge.
+#
+# Regras de segurança deste workflow:
+# - use `pull_request`, NUNCA `pull_request_target`: este último roda no contexto do repositório
+#   base, com segredos, e executaria o código de quem abriu o PR.
+# - PRs de forks não recebem segredos: por isso o `if` abaixo só roda em PRs do próprio repositório.
+# - título, descrição e comentários do PR são DADO NÃO CONFIÁVEL (injeção de prompt).
+# - permissões mínimas: ler o código e comentar no PR. Sem escrever em branches, sem merge.
+name: agent-review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  revisao:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Revisar o diff
+        env:
+          BASE_REF: ${{ github.base_ref }}   # entrada do PR vai por variável de ambiente, nunca interpolada no run
+          PYTHONPATH: agent
+        run: |
+          git diff "origin/${BASE_REF}...HEAD" > pr.diff
+          python -m sre_copilot.review pr.diff > comentario.md
+          cat comentario.md
+      # Postar o comentario.md no PR (permissions: pull-requests: write) fica como exercicio da Aula 3.
+      # Fixe as actions em SHA completo (veja a Aula 3); aqui usamos tags para legibilidade.
