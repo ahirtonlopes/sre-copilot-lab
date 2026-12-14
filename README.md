@@ -33,7 +33,7 @@ No nível L2, o rollback só executa depois da sua aprovação, e a política em
 | `tests/` | Testes da política, do servidor e da fiação do agente |
 | `runbooks/`, `postmortems/` | Base de conhecimento fictícia: 8 runbooks (RB-xx) e 5 postmortems (PM-...) (Aula 4) |
 | `infra/terraform/` | Terraform de exemplo, sem nuvem (Aula 3) |
-| `desafios/` | Desafios com placar: 7 PRs (Aula 3), `incidentes/` (Aula 4) e `grafos/`, a revisão do desenho de um grafo (Aula 5) |
+| `desafios/` | Desafios com placar: 7 PRs (Aula 3), `incidentes/` (Aula 4), `grafos/`, a revisão do desenho de um grafo (Aula 5), e `politica/`, a política de ações (Aula 6) |
 | `.github/workflows/` | CI e o exemplo do agente revisor |
 | `docs/` | O que cada aula acrescenta, regras de segurança, arquitetura |
 
@@ -43,6 +43,7 @@ No nível L2, o rollback só executa depois da sua aprovação, e a política em
 | [`desafios/`](desafios/README.md): a loja com 7 PRs | 3 | revisar 7 pull requests semeados de problemas e escrever as regras que o verificador não tem |
 | [`desafios/incidentes/`](desafios/incidentes/README.md) | 4 | achar a causa raiz, o serviço de origem e o runbook de 5 incidentes, citando evidências que existem |
 | [`desafios/grafos/`](desafios/grafos/README.md) | 5 | revisar o desenho de um grafo: ciclo sem saída, nó inalcançável, ação sem aprovação, paralelo sem junção |
+| [`desafios/politica/`](desafios/politica/README.md) | 6 | escrever a política que fica entre o modelo e a ação: conter ataques sem bloquear o trabalho legítimo |
 
 ## O que há em cada aula
 Veja [docs/aulas.md](docs/aulas.md). Os testes usam um LLM simulado e não gastam chave. Os notebooks das aulas (no Google Colab) usam o Gemini pela camada gratuita do AI Studio.
